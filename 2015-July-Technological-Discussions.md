@@ -12,6 +12,14 @@ p.s. 常用的 class 里其实包含 semantic 和 presentational 两种，如 ``
 
 > 问题：ARIA，RDFa，microdata，microformats 是什么关系？兼容性如何？要不要用？
 
+--------------------------------
+
+a) accessibility的事情以后再考虑吧，对大的架构不会有很大影响  
+
+b) functional应该是指state一类的class吧，例如is-open, is-collapsed一类的？
+
+
+
 ## CSS
 
 根据是否紧密联系 html 的 semantic 有如下选择，几个选择都有自己的优点和问题：
@@ -142,6 +150,13 @@ p.s. 常用的 class 里其实包含 semantic 和 presentational 两种，如 ``
   变种：postcss + cssnext + mixin plugin
   此路线比 4 轻量，lockin 也因而轻一些，附加缺点是 mixin 的 plugin 健壮性未知
 
+-----------------------------------
+没太看懂你的前三个选项，round-corner和red这种class定义在button元素上没有什么意义吧? 如果大多数button都是圆角就直接定义在button元素上，个别的直接通过wrapper的class或者id来overwrite就可以吧？颜色的话可以通过button的category来指定，比如`.confirm-btn`，`.discard-btn`
+
+a) preprocessor估计现阶段还是要用的
+
+b) css的structure可以参考那个 [SMACSS](https://smacss.com/)
+
 ## ES6
 
 尽可能使用 ES6 特性是确定无疑的，但由于浏览器支持问题，仍需要做出权衡：
@@ -178,6 +193,12 @@ p.s. 常用的 class 里其实包含 semantic 和 presentational 两种，如 ``
   最后一个缺点的例子：
   
   使用 commonjs + browerify，即使添加了 polyfill，在用 mocha 测试时原始代码也不需要过 browserify，而可以当成 nodejs 代码测试。如有 transpiler 这一道工序则 transpiler 不可省去，甚至需要动用 browserify + 插件（假设使用了 es6 module 之类的语法）。此外由于测的是生成代码，调试和报错信息等前景都不明，至少大大增加了复杂度。
+
+
+--------------------------------------------------------
+
+放心用es6吧，只支持最新的chrome和firefox就行，原因1:暂时人力不够；原因2:没有必要为落后买单，尤其我们还处在prototype阶段。
+
 
 ## UI
 
