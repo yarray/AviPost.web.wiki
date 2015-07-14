@@ -412,3 +412,4 @@ b) css的structure可以参考那个 [SMACSS](https://smacss.com/)
      * 核心有过于精简的风险，对原生 API 的封装情况不明
      
    3. Bacon.js：比较流行和全面的实现，封装了一些原生 API，优缺点有待进一步考察
+   4. RxJS：Rx* 家族的 js 版，似乎有争议？有待进一步考察
